@@ -20,6 +20,7 @@ Prerequisites:
 * foomatic-filters
 
 **PRINTER**
+
 Brother needs csh instead of bash so:
 
 `sudo pacman -Sy tcsh`
@@ -80,6 +81,7 @@ I have found that rather than simply select the Brother printer from the list, i
 `lpd://xx.xx.xx.xx/binary_pl`
 
 **SCANNER**
+
 You will need xsane installed to use the scanner
 
 `sudo pacman -Sy xsane`
