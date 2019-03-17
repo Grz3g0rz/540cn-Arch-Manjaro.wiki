@@ -1,3 +1,5 @@
+With default values Arch / Manjaro and CUPS don't just recognize DCP-540 CN printer, but it has no drivers for this model. I've found webpage meticrat.co.uk with an article from 2009 with solution of this problem, and it works!
+
 ### Welcome to the 540cn-Arch-Manjaro wiki!
 
 This is copy of:
@@ -5,22 +7,19 @@ http://metricrat.co.uk/installing-brother-dcp-540cn-printer-on-arch-linux-32-bit
 
 I just updated the link to drivers.
 
-Installing Brother DCP-540CN Printer on Arch-Linux (32 bit)
-Posted on April 18, 2009
-I really like my Brother MFP, and its even better that it works across a network and on Linux too! here’s how to get it installed on Arch.
+Installing Brother DCP-540CN Printer on Arch-Linux
 
+I really like my Brother MFP, and its even better that it works across a network and on Linux too! Here’s how to get it installed on Arch.
 
 I use sudo on my system, if you don’t then run all sudo prefixed commands as root
 
-Prerequisites
-
+Prerequisites:
 * cups
 * ghostscript
 * gsfonts
 * foomatic-filters
 
-PRINTER
-
+**PRINTER**
 Brother needs csh instead of bash so:
 
 `sudo pacman -Sy tcsh`
@@ -80,8 +79,7 @@ I have found that rather than simply select the Brother printer from the list, i
 
 `lpd://xx.xx.xx.xx/binary_pl`
 
-
-SCANNER
+**SCANNER**
 You will need xsane installed to use the scanner
 
 `sudo pacman -Sy xsane`
