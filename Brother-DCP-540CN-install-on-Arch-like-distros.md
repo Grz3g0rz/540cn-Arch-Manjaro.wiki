@@ -1,4 +1,4 @@
-With default values Arch / Manjaro and CUPS don't just recognize DCP-540 CN printer, but it has no drivers for this model. I've found webpage meticrat.co.uk with an article from 2009 with solution of this problem, and it works!
+With default values Arch / Manjaro and CUPS just recognize DCP-540CN printer, but it has no drivers for this model. I've found webpage meticrat.co.uk with an article from 2009 with solution of this problem, and it works!
 
 ### Welcome to the 540cn-Arch-Manjaro wiki!
 
