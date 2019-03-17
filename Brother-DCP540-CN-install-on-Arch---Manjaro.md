@@ -1,8 +1,9 @@
-Welcome to the 540cn-Arch-Manjaro wiki!
+### Welcome to the 540cn-Arch-Manjaro wiki!
 
 This is copy of:
 http://metricrat.co.uk/installing-brother-dcp-540cn-printer-on-arch-linux-32-bit/
 
+I just updated the link to drivers.
 
 Installing Brother DCP-540CN Printer on Arch-Linux (32 bit)
 Posted on April 18, 2009
@@ -13,24 +14,24 @@ I use sudo on my system, if you don’t then run all sudo prefixed commands as r
 
 Prerequisites
 
-# cups
-# ghostscript
-# gsfonts
-# foomatic-filters
+* cups
+* ghostscript
+* gsfonts
+* foomatic-filters
 
 PRINTER
 
 Brother needs csh instead of bash so:
 
-sudo pacman -Sy tcsh
+`sudo pacman -Sy tcsh`
 
 and create a link
 
-sudo ln -s /usr/bin/tcsh /bin/csh
+`sudo ln -s /usr/bin/tcsh /bin/csh`
 
 If you are not already a member of the printer group, do so
 
-usermod -aG lp [username]
+`usermod -aG lp [username]`
 
 Download the latest printer and scanner drivers, in rpm format, from this page:
 
@@ -40,34 +41,36 @@ Create a temporary directory, I used ~/DCP540, and copy the driver files into it
 
 now we need to extract the files, you need a little package to do this:
 
-sudo pacman -Sy rpmextract
+`sudo pacman -Sy rpmextract`
 
 then extract all the files
 
-rpmextract.sh dcp540cnlpr-1.0.1-1.i386.rpm
-rpmextract.sh dcp540cncupswrapper-1.0.1-1.i386.rpm
-rpmextract.sh brscan2-0.2.4-0.i386.rpm
+`rpmextract.sh dcp540cnlpr-1.0.1-1.i386.rpm`
 
-replacing file names if different.
+`rpmextract.sh dcp540cncupswrapper-1.0.1-1.i386.rpm`
+
+`rpmextract.sh brscan2-0.2.4-0.i386.rpm`
+
+Replacing file names if different.
 
 You need to edit the cupswrapper driver to change all instances on /etc/init.d/ to /etc/rc.d/. I sued find and Replace in Mousepad.
 
-Once finished copy all the files across to usr in the file system
+Once, finished copy, all the files across to usr in the file system
 
-sudo cp -r ~/DCP540/usr/* /usr
+`sudo cp -r ~/DCP540/usr/* /usr`
 
 My printer runs over ethernet/network so now run the script to install
 
-sudo /usr/local/Brother/Printer/dcp540cn/cupswrapper/cupswrapperdcp540cn
+`sudo /usr/local/Brother/Printer/dcp540cn/cupswrapper/cupswrapperdcp540cn`
 
 Now open up your browser and go to the CUPS setup page
 
-localhost:631
+`localhost:631`
 
-# Click on manage Printers and Delete the Brother printer found!
-# Click on Administration and then Find New Printers
-# You should see your printer listed, add it, and click on through.
-# Print a test page :)
+1. Click on manage Printers and Delete the Brother printer found!
+2. Click on Administration and then Find New Printers
+3. You should see your printer listed, add it, and click on through.
+4. Print a test page :)
 
 Add cups to your daemons in /etc/rc.conf
 
@@ -75,34 +78,33 @@ Addendum:
 
 I have found that rather than simply select the Brother printer from the list, if I enter the lpd settings instead, i get more printer options.
 
-lpd://xx.xx.xx.xx/binary_pl
+`lpd://xx.xx.xx.xx/binary_pl`
 
 
 SCANNER
-
 You will need xsane installed to use the scanner
 
-sudo pacman -Sy xsane
+`sudo pacman -Sy xsane`
 
 You have already downloaded and copied over the scanner driver above, now you need to configure
 
-/usr/local/Brother/sane/setupSaneScan2 -i
+`/usr/local/Brother/sane/setupSaneScan2 -i`
 
 then
 
-sudo brsaneconfig2 -a name=[FRIENDLY-NAME] model=[EXACT-MODEL] ip=xxx.xxx.xxx.xxx
+`sudo brsaneconfig2 -a name=[FRIENDLY-NAME] model=[EXACT-MODEL] ip=xxx.xxx.xxx.xxx`
 
 for example
 
-sudo brsaneconfig2 -a name=DCP540CN model=DCP-540CN ip=10.10.10.80
+`sudo brsaneconfig2 -a name=DCP540CN model=DCP-540CN ip=10.10.10.80`
 
 to check this has taken
 
-brsaneconfig2 -q
+`brsaneconfig2 -q`
 
 Add yourself to the scanner group
 
-sudo gpasswd -a <username> scanner
+`sudo gpasswd -a <username> scanner`
 
 (log out and back in again to make it take)
 
