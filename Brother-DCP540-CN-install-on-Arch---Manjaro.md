@@ -32,13 +32,9 @@ If you are not already a member of the printer group, do so
 
 usermod -aG lp [username]
 
-Download the latest printer drivers, in rpm format, from this page:
+Download the latest printer and scanner drivers, in rpm format, from this page:
 
-http://solutions.brother.com/linux/en_us/download_prn.html#DCP-540CN
-
-Download the latest scanner drivers, in rpm format, from this page:
-
-http://solutions.brother.com/linux/en_us/download_scn.html#brscan2
+https://support.brother.com/g/b/downloadlist.aspx?c=pl&lang=pl&prod=dcp540cn_all&os=127&flang=English
 
 Create a temporary directory, I used ~/DCP540, and copy the driver files into it
 
